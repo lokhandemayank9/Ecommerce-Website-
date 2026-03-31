@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clickcart | Your One-Stop Shop</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="e.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Blue-600
+                        secondary: '#1e40af', // Blue-800
+                        accent: '#f59e0b', // Amber-500
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <header class="bg-white shadow-sm sticky top-0 z-30">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Clickcart</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-600 hover:text-primary font-medium transition">Home</a>
+                <a href="#products" class="text-gray-600 hover:text-primary font-medium transition">Shop</a>
+                <a href="#categories" class="text-gray-600 hover:text-primary font-medium transition">Categories</a>
+            </nav>
+
+            <div class="flex items-center space-x-5">
+                <div class="relative hidden sm:block">
+                    <input type="text" placeholder="Search products..." class="pl-10 pr-4 py-2 rounded-full bg-gray-100 border-none focus:ring-2 focus:ring-primary focus:bg-white outline-none text-sm w-64 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-2.5 text-gray-400"></i>
+                </div>
+
+                <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-primary transition">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-badge" class="absolute top-0 right-0 -mt-1 -mr-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center scale-0 transition-transform">0</span>
+                </button>
+
+                <button class="md:hidden text-gray-600 hover:text-primary">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-white opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-400 opacity-20 blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0 text-center md:text-left">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Discover the Best Products at <span class="text-accent">Clickcart</span></h1>
+                <p class="text-lg md:text-xl mb-8 text-blue-100 max-w-lg">Upgrade your lifestyle with our premium collection of electronics, fashion, and everyday essentials. Fast shipping guaranteed.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#products" class="bg-accent hover:bg-yellow-400 text-gray-900 font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1">Shop Now</a>
+                    <a href="#categories" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary font-bold py-3 px-8 rounded-full transition">Explore Categories</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-white opacity-20 rounded-2xl transform rotate-6"></div>
+                    <div class="absolute inset-0 bg-white opacity-40 rounded-2xl transform -rotate-3"></div>
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=800" alt="Shopping Experience" class="absolute inset-0 w-full h-full object-cover rounded-2xl shadow-2xl" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\'><rect width=\'400\' height=\'400\' fill=\'%23ccc\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'20\'>Promo Image</text></svg>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="flex-grow container mx-auto px-4 py-12" id="products">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 md:mb-0">Featured Products</h2>
+            
+            <div class="flex space-x-2 overflow-x-auto pb-2 w-full md:w-auto" id="category-filters">
+                <button onclick="filterProducts('All')" class="filter-btn active px-4 py-2 rounded-full bg-primary text-white text-sm font-medium whitespace-nowrap transition">All</button>
+                <button onclick="filterProducts('Electronics')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm font-medium whitespace-nowrap transition">Electronics</button>
+                <button onclick="filterProducts('Lifestyle')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm font-medium whitespace-nowrap transition">Lifestyle</button>
+                <button onclick="filterProducts('Fashion')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm font-medium whitespace-nowrap transition">Fashion</button>
+            </div>
+        </div>
+
+        <div id="product-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <a href="#" class="text-2xl font-bold text-white flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-cart-shopping text-primary"></i>
+                    <span>Clickcart</span>
+                </a>
+                <p class="text-sm mb-4">Your ultimate destination for online shopping. High quality products delivered right to your doorstep.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold mb-4 text-lg">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#products" class="hover:text-white transition">Shop</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold mb-4 text-lg">Customer Service</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Track Order</a></li>
+                    <li><a href="#" class="hover:text-white transition">Returns & Exchanges</a></li>
+                    <li><a href="#" class="hover:text-white transition">Shipping Info</a></li>
+                    <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold mb-4 text-lg">Newsletter</h3>
+                <p class="text-sm mb-4">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                <form onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success')" class="flex">
+                    <input type="email" placeholder="Enter your email" required class="px-4 py-2 w-full rounded-l-lg bg-gray-800 border-none outline-none text-white focus:ring-1 focus:ring-primary text-sm">
+                    <button type="submit" class="bg-primary hover:bg-secondary px-4 py-2 rounded-r-lg text-white font-medium transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm">
+            <p>&copy; 2026 Clickcart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleCart()"></div>
+    
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl flex flex-col">
+        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-primary"></i> Your Cart
+            </h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-red-500 transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow p-6 overflow-y-auto no-scrollbar flex flex-col gap-4">
+            <div class="h-full flex flex-col items-center justify-center text-gray-400">
+                <i class="fa-solid fa-box-open text-5xl mb-4"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-200 p-6 bg-gray-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600 font-medium">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-bold text-gray-900">$0.00</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-4">Taxes and shipping calculated at checkout.</p>
+            <button onclick="checkout()" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition flex justify-center items-center gap-2">
+                Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3"></div>
+
+    <script src="e.js"></script>
+</body>
+</html>

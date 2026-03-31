@@ -1,0 +1,55 @@
+/* Import a nice modern font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Smooth scrolling */
+html { 
+    scroll-behavior: smooth; 
+}
+
+/* Cart Sidebar Transitions */
+#cart-sidebar {
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%);
+    z-index: 50;
+}
+#cart-sidebar.open {
+    transform: translateX(0);
+}
+
+/* Overlay transition */
+#cart-overlay {
+    transition: opacity 0.3s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+}
+#cart-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Toast Animation */
+.toast {
+    animation: slideIn 0.3s ease-out forwards;
+}
+.toast-exit {
+    animation: slideOut 0.3s ease-in forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Hide scrollbar for cart items */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
